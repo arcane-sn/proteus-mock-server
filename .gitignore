@@ -1,0 +1,9 @@
+# Binaries
+bin/
+*.exe
+*.test
+*.out
+apps/server/server
+
+# Local data (SQLite DB)
+data/
