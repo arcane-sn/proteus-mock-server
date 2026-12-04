@@ -7,3 +7,11 @@ apps/server/server
 
 # Local data (SQLite DB)
 data/
+
+# Dashboard
+node_modules/
+apps/server/internal/web/dist/*
+!apps/server/internal/web/dist/.gitkeep
+*.tsbuildinfo
+apps/mcp/dist/
+data-server.log

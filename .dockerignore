@@ -1,0 +1,6 @@
+.git
+bin
+data
+**/node_modules
+apps/server/internal/web/dist/*
+!apps/server/internal/web/dist/.gitkeep

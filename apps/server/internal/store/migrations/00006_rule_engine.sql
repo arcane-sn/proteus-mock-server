@@ -1,0 +1,23 @@
+-- +goose Up
+ALTER TABLE rules ADD COLUMN priority INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE rules ADD COLUMN query_conditions TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE rules ADD COLUMN header_conditions TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE rules ADD COLUMN body_conditions TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE rules ADD COLUMN delay_ms INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE rules ADD COLUMN fault TEXT NOT NULL DEFAULT '';
+ALTER TABLE rules ADD COLUMN response_mode TEXT NOT NULL DEFAULT 'single';
+ALTER TABLE rules ADD COLUMN responses TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE rules ADD COLUMN state_set TEXT NOT NULL DEFAULT '{}';
+ALTER TABLE projects ADD COLUMN proxy_url TEXT NOT NULL DEFAULT '';
+
+-- +goose Down
+ALTER TABLE projects DROP COLUMN proxy_url;
+ALTER TABLE rules DROP COLUMN state_set;
+ALTER TABLE rules DROP COLUMN responses;
+ALTER TABLE rules DROP COLUMN response_mode;
+ALTER TABLE rules DROP COLUMN fault;
+ALTER TABLE rules DROP COLUMN delay_ms;
+ALTER TABLE rules DROP COLUMN body_conditions;
+ALTER TABLE rules DROP COLUMN header_conditions;
+ALTER TABLE rules DROP COLUMN query_conditions;
+ALTER TABLE rules DROP COLUMN priority;

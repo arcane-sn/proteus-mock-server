@@ -1,0 +1,15 @@
+services:
+  proteus:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Set a long random value, e.g. `openssl rand -hex 32`.
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      SIGNUP_ENABLED: ${SIGNUP_ENABLED:-false}
+    volumes:
+      - proteus-data:/data
+    restart: unless-stopped
+
+volumes:
+  proteus-data:
